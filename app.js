@@ -148,29 +148,10 @@ function bodyPath(ctx, P, u, widen = 0) {
   ['lAn', 'rAn'].forEach((k) => dot(P(k), 0.065 * u + widen / 2));
 }
 
-const PAPER = '#fafcf7';
-const GRID = '#cfe7d6';
-const PENCIL = '#2c3236';
-const RED = '#d92b2b';
-
-// 연필 빗금 무늬(캔버스마다 따로 만든다)
-const hatchPatterns = new WeakMap();
-function getHatch(ctx) {
-  if (hatchPatterns.has(ctx)) return hatchPatterns.get(ctx);
-  const c = document.createElement('canvas');
-  c.width = 12; c.height = 12;
-  const g = c.getContext('2d');
-  g.strokeStyle = 'rgba(44,50,54,0.55)';
-  g.lineWidth = 2;
-  g.beginPath();
-  g.moveTo(-2, 14); g.lineTo(14, -2);
-  g.moveTo(-8, 8); g.lineTo(8, -8);
-  g.moveTo(4, 20); g.lineTo(20, 4);
-  g.stroke();
-  const pat = ctx.createPattern(c, 'repeat');
-  hatchPatterns.set(ctx, pat);
-  return pat;
-}
+const INK = '#111111';
+const RED = '#ff4d4d';
+const MINT = '#4dffbc';
+const WHITE = '#ffffff';
 
 // 사람 모양을 겹침 없이 반투명으로 칠하기
 function drawSilhouette(ctx, fx, P, u, color, alpha) {
@@ -337,7 +318,8 @@ const TV = {
       if (!prev || prev.passed !== r.passed || prev.lastPassAt !== r.lastPassAt) pos = i + 1;
       prev = r;
       const li = document.createElement('li');
-      if (!r.online) li.className = 'offline';
+      if (!r.online) li.classList.add('offline');
+      if (pos === 1 && r.passed > 0) li.classList.add('win');
       const mine = res[r.t] || {};
       let marks = '';
       for (let w = 0; w < n; w++) {
@@ -348,7 +330,7 @@ const TV = {
       const nm = li.querySelector('.nm');
       nm.textContent = r.name;
       const sm = document.createElement('small');
-      sm.textContent = `${r.t}모둠 · ${r.pct == null ? '아직 결과 없음' : `지난 벽 ${r.pct}% 채움`}${r.online ? '' : ' · 연결 끊김'}`;
+      sm.textContent = `${r.t}모둠 · ${r.pct == null ? '아직 결과 없음' : `지난 벽 ${r.pct}%`}${r.online ? '' : ' · 연결 끊김'}`;
       nm.appendChild(sm);
       ol.appendChild(li);
     });
@@ -425,9 +407,21 @@ const TV = {
       return { x: ax + (x - ax) * s, y: ay + (y - ay) * s };
     };
     const us = u * s;
-    ctx.fillStyle = getHatch(ctx); ctx.strokeStyle = getHatch(ctx);
+    // 빨간 벽 판(검정 테두리)과 사람 모양 구멍
+    const bw = 1.8 * us, bh = 1.5 * us;
+    const x0 = ax - bw / 2, y0 = ay - bh * 0.58;
+    ctx.fillStyle = INK;
+    ctx.fillRect(x0 + 8, y0 + 8, bw, bh);
+    ctx.fillStyle = RED;
+    ctx.fillRect(x0, y0, bw, bh);
+    ctx.lineWidth = 5; ctx.strokeStyle = INK;
+    ctx.strokeRect(x0, y0, bw, bh);
+    ctx.save();
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.fillStyle = '#000'; ctx.strokeStyle = '#000';
     bodyPath(ctx, P, us);
-    drawOutline(ctx, this.fx, P, us, PENCIL, 3);
+    ctx.restore();
+    drawOutline(ctx, this.fx, P, us, INK, 5);
   },
 };
 $('tvStart').addEventListener('click', () => TV.start());
@@ -545,7 +539,7 @@ const Play = {
     box.innerHTML = '';
     for (const b of btns) {
       const el = document.createElement('button');
-      el.className = b.primary ? 'sticker-btn' : 'pencil';
+      el.className = b.primary ? 'btn-main' : 'btn-sub';
       el.textContent = b.label;
       el.addEventListener('click', b.onClick);
       box.appendChild(el);
@@ -709,7 +703,7 @@ const Play = {
         canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = '#000';
+      ctx.fillStyle = INK;
       ctx.fillRect(0, 0, W, H);
       const vw = video.videoWidth, vh = video.videoHeight;
       if (!vw) return;
@@ -742,11 +736,9 @@ const Play = {
     const u = fit.h * 0.72;
     const gx = fit.x + fit.w / 2, gy = fit.y + fit.h * 0.92;
     const GP = (k) => ({ x: gx + NEUTRAL[k].x * u, y: gy + NEUTRAL[k].y * u });
-    drawSilhouette(ctx, this.fxCanvas, GP, u, '#ffffff', 0.16);
-    ctx.save();
-    ctx.globalAlpha = 0.85;
-    drawOutline(ctx, this.fxCanvas, GP, u, '#ffffff', 4);
-    ctx.restore();
+    drawSilhouette(ctx, this.fxCanvas, GP, u, WHITE, 0.22);
+    drawOutline(ctx, this.fxCanvas, GP, u, INK, 7);
+    drawOutline(ctx, this.fxCanvas, GP, u, WHITE, 3);
     this.drawDots(ctx, null, '#ffffff');
 
     const need = ['head', 'lSh', 'rSh', 'lHip', 'rHip', 'lAn', 'rAn'];
@@ -785,11 +777,13 @@ const Play = {
           return;
         }
         const pct = clamp(Math.round((span / 1900) * 100), 0, 99);
-        this.panel('그대로 가만히!', `차렷 자세로 2초 서 있으면 틀이 키에 맞춰져요. ${pct}%`, [], true);
+        this.holdMeter(pct);
+        this.panel(`가만히! ${pct}%`, '차렷 자세로 2초 서 있으면 틀이 키에 맞춰져요.', [], true);
         return;
       }
       this.calibBuf = [];
     }
+    this.holdMeter(0);
     this.panel('틀 맞추기', `${hint}\n한 사람이 차렷 자세로 2초 서 있으면 틀이 자동으로 맞춰져요.`, [], true);
   },
 
@@ -811,7 +805,7 @@ const Play = {
     };
   },
 
-  drawWall(ctx, pose, s, { alpha = 0.84, tear = 0, shake = 0 } = {}) {
+  drawWall(ctx, pose, s, { alpha = 1, tear = 0, shake = 0 } = {}) {
     const W = ctx.canvas.width, H = ctx.canvas.height;
     const wc = this.wallCanvas;
     if (wc.width !== W || wc.height !== H) { wc.width = W; wc.height = H; }
@@ -824,25 +818,17 @@ const Play = {
     const ax = cx + shake, ay = gy - 0.55 * S;
     const bw = 1.8 * us, bh = 1.5 * us;
     const x0 = ax - bw / 2, y0 = ay - bh * 0.58;
-    // 종이와 칸
-    g.fillStyle = PAPER;
+    // 빨간 벽 판과 검정 테두리
+    g.fillStyle = RED;
     g.fillRect(x0, y0, bw, bh);
-    const step = 0.075 * us;
-    g.strokeStyle = GRID; g.lineWidth = Math.max(1, us * 0.004);
-    g.beginPath();
-    for (let x = x0 + step; x < x0 + bw; x += step) { g.moveTo(x, y0); g.lineTo(x, y0 + bh); }
-    for (let y = y0 + step; y < y0 + bh; y += step) { g.moveTo(x0, y); g.lineTo(x0 + bw, y); }
-    g.stroke();
-    g.strokeStyle = 'rgba(217,43,43,0.45)'; g.lineWidth = Math.max(1.5, us * 0.006);
-    g.beginPath(); g.moveTo(x0 + bw * 0.09, y0); g.lineTo(x0 + bw * 0.09, y0 + bh); g.stroke();
-    g.strokeStyle = 'rgba(44,50,54,0.35)'; g.lineWidth = 2;
-    g.strokeRect(x0 + 1, y0 + 1, bw - 2, bh - 2);
-    // 오린 구멍과 종이 두께
+    g.lineWidth = Math.max(4, us * 0.012); g.strokeStyle = INK;
+    g.strokeRect(x0, y0, bw, bh);
+    // 구멍 둘레의 굵은 검정 선
     const P = this.wallPoint(pose, s, shake);
     g.save();
     g.globalCompositeOperation = 'source-atop';
-    g.fillStyle = 'rgba(44,50,54,0.45)'; g.strokeStyle = 'rgba(44,50,54,0.45)';
-    bodyPath(g, P, us, 7);
+    g.fillStyle = INK; g.strokeStyle = INK;
+    bodyPath(g, P, us, Math.max(8, us * 0.022));
     g.restore();
     g.save();
     g.globalCompositeOperation = 'destination-out';
@@ -892,30 +878,43 @@ const Play = {
     for (const k of SCORE_JOINTS) {
       const p = d[k];
       if (!p) continue;
-      ctx.lineCap = 'round';
+      ctx.lineCap = 'square';
       if (color) {
-        ctx.beginPath(); ctx.arc(p.x, p.y, 7, 0, Math.PI * 2);
+        ctx.beginPath(); ctx.arc(p.x, p.y, 8, 0, Math.PI * 2);
         ctx.fillStyle = color; ctx.fill();
-        ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(0,0,0,0.5)'; ctx.stroke();
+        ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.stroke();
       } else if (ok && ok[k]) {
-        // 채점하는 빨간 동그라미
+        // 맞은 관절: 검정 테두리 민트 점
+        ctx.beginPath(); ctx.arc(p.x + 3, p.y + 3, 13, 0, Math.PI * 2);
+        ctx.fillStyle = INK; ctx.fill();
         ctx.beginPath(); ctx.arc(p.x, p.y, 13, 0, Math.PI * 2);
-        ctx.lineWidth = 9; ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.stroke();
-        ctx.beginPath(); ctx.arc(p.x, p.y, 13, -0.3, Math.PI * 1.85);
-        ctx.lineWidth = 4.5; ctx.strokeStyle = RED; ctx.stroke();
+        ctx.fillStyle = MINT; ctx.fill();
+        ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();
       } else {
-        // 아직 안 맞은 관절: 연필 ✕
-        const r = 9;
+        // 아직 안 맞은 관절: 빨간 ✕(검정 테두리)
+        const r = 10;
         ctx.beginPath();
         ctx.moveTo(p.x - r, p.y - r); ctx.lineTo(p.x + r, p.y + r);
         ctx.moveTo(p.x + r, p.y - r); ctx.lineTo(p.x - r, p.y + r);
-        ctx.lineWidth = 9; ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.stroke();
-        ctx.lineWidth = 4; ctx.strokeStyle = PENCIL; ctx.stroke();
+        ctx.lineWidth = 13; ctx.strokeStyle = WHITE; ctx.stroke();
+        ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
       }
     }
   },
 
+  // 차렷 유지 진행(목표 표시 없이)
+  holdMeter(pct) {
+    $('hudMeter').parentElement.classList.add('calib');
+    $('hudHold').textContent = `${pct}%`;
+    const n = Math.round(pct / 10);
+    const m = $('hudMeter');
+    m.classList.add('good');
+    m.querySelectorAll('i').forEach((c, i) => c.classList.toggle('f', i < n));
+    this.meterFill = -1;
+  },
+
   setMeter(pct, rate) {
+    $('hudMeter').parentElement.classList.remove('calib');
     const n = Math.round(pct / 10);
     if (n === this.meterFill && this.meterGood === (pct >= rate)) { $('hudPct').textContent = `${pct}%`; return; }
     this.meterFill = n;
@@ -954,11 +953,11 @@ const Play = {
       const pose = getPose(g.walls[anim.idx]);
       const p = clamp((now - anim.at) / (anim.until - anim.at), 0, 1);
       if (anim.pass) {
-        this.drawWall(ctx, pose, 1 + 0.8 * p, { alpha: 0.84 * (1 - p) });
+        this.drawWall(ctx, pose, 1 + 0.8 * p, { alpha: 1 - p });
       } else {
         const shake = p < 0.18 ? Math.sin(now / 22) * 12 : 0;
         const t = clamp((p - 0.12) / 0.88, 0, 1);
-        this.drawWall(ctx, pose, 1, { alpha: 0.84 * (1 - t * t), tear: t, shake });
+        this.drawWall(ctx, pose, 1, { alpha: 1 - t * t, tear: t, shake });
       }
     } else if (cur < g.n) {
       const arr = arrivalAt(g.startAt, g.interval, cur);
