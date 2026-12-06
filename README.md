@@ -61,7 +61,18 @@ GitHub Pages로 올려도 그대로 동작합니다(저장소 Settings → Pages
 | `pose.js` | 카메라와 관절 인식(MediaPipe Pose Landmarker, lite 모델) |
 | `poses.js` | 틀 150개(하·중·상 각 50개) 생성과 채움 % 계산 |
 | `guide.html` | 선생님용 진행 설명서 |
+| `fonts/` | 직접 넣어 둔 글꼴 파일과 `fonts.css` |
 | `database.rules.json` | Firebase 보안 규칙 |
+
+## 디자인
+
+'받아쓰기 공책'을 주제로 디자인했습니다. 첫 화면과 TV 바탕은 초록 공책 표지이고, 안쪽 화면은 칸 공책 종이입니다.
+
+- 다가오는 벽은 사람 모양으로 오려 낸 칸 공책 한 장입니다. 통과하면 빨간 펜 ○와 '참 잘했어요' 도장이 나오고, 실패하면 종이가 찢어집니다.
+- 카운트다운 숫자는 점선 십자가 있는 쓰기 칸에 연필 글씨로 나옵니다.
+- 관절이 맞으면 빨간 ○, 아직 안 맞으면 ✕로 표시해서 색을 구분하기 어려운 학생도 알 수 있습니다.
+- TV 채점표에는 모둠마다 벽별로 ○가 쌓입니다.
+- 글꼴 Do Hyeon, Gaegu, Nanum Pen Script는 `fonts/` 폴더에 넣어 두고 바로 씁니다(SIL Open Font License 1.1).
 
 ## 판정 방식
 

@@ -3,185 +3,232 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta name="theme-color" content="#1f2a5a">
+<meta name="theme-color" content="#1d6f47">
 <title>추울발 드림팀!</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="style.css">
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode.js"></script>
 </head>
 <body>
 
-<!-- 첫 화면 -->
-<section id="home" class="screen active">
-  <div class="home-wrap">
-    <div class="logo">
-      <span class="logo-wall" aria-hidden="true"></span>
+<!-- 그림 모음: 스티커 아이콘과 채점 표시 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-tv" viewBox="0 0 64 64">
+      <rect x="7" y="12" width="50" height="34" rx="5"/>
+      <path d="M24 54h16M32 46v8"/>
+      <circle cx="32" cy="23" r="4"/>
+      <path d="M32 27v9M32 36l-5 6M32 36l5 6M32 30l-7-4M32 30l7-4"/>
+    </symbol>
+    <symbol id="i-tab" viewBox="0 0 64 64">
+      <rect x="5" y="14" width="54" height="36" rx="5"/>
+      <circle cx="32" cy="22" r="3.5"/>
+      <path d="M32 25.5v11M32 36.5l-5 7M32 36.5l5 7M32 29l-8-7M32 29l8-7"/>
+      <path d="M53 30v4"/>
+    </symbol>
+    <symbol id="i-jump" viewBox="0 0 64 64">
+      <path d="M8 56h48"/>
+      <path d="M14 56V14h36v42" stroke-dasharray="4 5"/>
+      <circle cx="32" cy="18" r="4"/>
+      <path d="M32 22v14M32 36l-7 9M32 36l7 9M32 26l-9-8M32 26l9-8"/>
+    </symbol>
+    <filter id="rough" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="3.2"/>
+    </filter>
+  </defs>
+</svg>
+
+<!-- 첫 화면: 공책 표지 -->
+<section id="home" class="screen active cover">
+  <div class="cover-in">
+    <div class="nameplate">
+      <span class="tape tl"></span><span class="tape tr"></span>
       <h1>추울발 드림팀!</h1>
+      <p>사람 모양 구멍이 뚫린 벽이 다가와요.<br>모둠원이 번갈아 같은 자세를 만들어 벽을 통과해요!</p>
     </div>
-    <p class="lead">사람 모양 구멍이 뚫린 벽이 다가와요. 모둠원이 번갈아 같은 자세를 만들어 벽을 통과해요!</p>
-    <div class="mode-grid">
-      <button class="mode tv" data-go="tv">
-        <span class="mode-ico">📺</span>
-        <b>교실 TV</b>
+    <div class="stickers">
+      <button class="sticker" data-go="tv">
+        <svg class="die" viewBox="0 0 300 230" aria-hidden="true">
+          <path class="cut" d="M30 14h240a18 18 0 0 1 18 18v128a18 18 0 0 1-18 18H178l12 34H110l12-34H30a18 18 0 0 1-18-18V32a18 18 0 0 1 18-18z"/>
+          <rect class="bezel" x="30" y="32" width="240" height="128" rx="6"/>
+          <use href="#i-tv" class="mini" x="44" y="62" width="70" height="70"/>
+        </svg>
+        <span class="st-label">교실 TV</span>
         <small>선생님 노트북에서 방 번호와 순위판을 띄워요</small>
       </button>
-      <button class="mode team" data-go="join">
-        <span class="mode-ico">🧍</span>
-        <b>모둠 태블릿</b>
+      <button class="sticker" data-go="join">
+        <svg class="die" viewBox="0 0 300 230" aria-hidden="true">
+          <path class="cut" d="M40 30h220a28 28 0 0 1 28 28v118a28 28 0 0 1-28 28H40a28 28 0 0 1-28-28V58a28 28 0 0 1 28-28z"/>
+          <rect class="bezel" x="34" y="50" width="214" height="134" rx="8"/>
+          <circle class="cam" cx="268" cy="117" r="5"/>
+          <use href="#i-tab" class="mini" x="42" y="88" width="58" height="58"/>
+        </svg>
+        <span class="st-label">모둠 태블릿</span>
         <small>TV에 나온 방 번호를 넣고 모둠 번호를 골라요</small>
       </button>
-      <button class="mode practice" data-go="practiceSetup">
-        <span class="mode-ico">🎯</span>
-        <b>TV 없이 연습</b>
+      <button class="sticker" data-go="practiceSetup">
+        <svg class="die" viewBox="0 0 300 230" aria-hidden="true">
+          <rect class="cut" x="14" y="16" width="272" height="198" rx="4"/>
+          <line class="rule" x1="36" y1="16" x2="36" y2="214"/>
+          <g class="hole">
+            <circle cx="88" cy="58" r="15"/>
+            <path d="M88 74v52M88 126l-20 52M88 126l20 52M88 88l-28-26M88 88l28-26"/>
+          </g>
+        </svg>
+        <span class="st-label">TV 없이 연습</span>
         <small>태블릿 한 대로 벽 15개에 도전해요</small>
       </button>
     </div>
-    <p class="foot">
-      <a href="guide.html">선생님용 진행 설명서 →</a><br>
-      카메라 화면은 각 태블릿 안에서만 처리되고 밖으로 나가지 않아요. TV에는 모둠 번호·이름, 깬 벽 수, 맞춘 %만 전해져요.
+    <p class="cover-foot">
+      <a href="guide.html">선생님용 진행 설명서</a>
+      <span>카메라 화면은 각 태블릿 안에서만 처리되고 밖으로 나가지 않아요. TV에는 모둠 번호·이름, 깬 벽 수, 맞춘 %만 전해져요.</span>
     </p>
   </div>
 </section>
 
-<!-- 교실 TV -->
-<section id="tv" class="screen">
-  <div id="tvLobby" class="tv-lobby">
-    <div class="tv-left">
-      <p class="tv-label">방 번호</p>
-      <div id="tvCode" class="tv-code">----</div>
-      <div id="tvQr" class="tv-qr"></div>
-      <p id="tvUrl" class="tv-url"></p>
-      <p id="tvConn" class="tv-conn">연결 서버 접속 중…</p>
-    </div>
-    <div class="tv-right">
-      <h2>참가한 모둠</h2>
-      <div id="tvTeams" class="team-grid"></div>
-      <div class="settings">
-        <label>게임 시간
-          <select id="setDuration">
-            <option value="120">2분</option>
-            <option value="180" selected>3분</option>
-            <option value="300">5분</option>
-          </select>
-        </label>
-        <label>벽 간격
-          <select id="setInterval">
-            <option value="8">빠름 8초</option>
-            <option value="12">보통 12초</option>
-            <option value="16" selected>느림 16초</option>
-          </select>
-        </label>
-        <label>통과 기준
-          <select id="setPass">
-            <option value="60" selected>쉬움 60%</option>
-            <option value="70">보통 70%</option>
-            <option value="80">어려움 80%</option>
-          </select>
-        </label>
-        <label>틀 난이도
-          <select id="setDiff">
-            <option value="하" selected>하 · 서서 팔 모양</option>
-            <option value="중">중 · 한 발, 낮은 자세</option>
-            <option value="상">상 · 점프, 균형</option>
-            <option value="점점">점점 어렵게</option>
-          </select>
-        </label>
+<!-- 교실 TV: 펼친 공책 -->
+<section id="tv" class="screen cover">
+  <div id="tvLobby" class="spread">
+    <div class="page left">
+      <h2 class="pg-h">방 번호</h2>
+      <div id="tvCode" class="cells big" aria-live="polite"></div>
+      <div class="taped">
+        <span class="tape tl"></span><span class="tape tr"></span>
+        <div id="tvQr" class="qr"></div>
       </div>
-      <div class="tv-actions">
-        <button id="tvStart" class="btn big primary" disabled>시작!</button>
-        <button id="tvSound" class="btn">전체화면 · 소리 켬</button>
-        <button class="btn ghost" data-home>처음으로</button>
+      <p id="tvUrl" class="url"></p>
+      <p id="tvConn" class="conn">연결 서버 접속 중…</p>
+      <ol class="steps">
+        <li>모둠 태블릿으로 QR을 찍거나 방 번호를 넣어요.</li>
+        <li>모둠 번호에 ○ 하고 모둠 이름을 써요.</li>
+        <li>태블릿을 가로로 세우고, 한 사람이 2~3걸음 앞에서 차렷하고 2초 서 있어요.</li>
+      </ol>
+    </div>
+    <div class="page right">
+      <h2 class="pg-h">참가한 모둠</h2>
+      <ol id="tvTeams" class="roster"></ol>
+      <div class="quiz">
+        <fieldset class="q-row"><legend>게임 시간</legend><div class="opts">
+          <label><input type="radio" name="dur" value="120"><span>2분</span></label>
+          <label><input type="radio" name="dur" value="180" checked><span>3분</span></label>
+          <label><input type="radio" name="dur" value="300"><span>5분</span></label>
+        </div></fieldset>
+        <fieldset class="q-row"><legend>벽 간격</legend><div class="opts">
+          <label><input type="radio" name="gap" value="8"><span>빠름 8초</span></label>
+          <label><input type="radio" name="gap" value="12"><span>보통 12초</span></label>
+          <label><input type="radio" name="gap" value="16" checked><span>느림 16초</span></label>
+        </div></fieldset>
+        <fieldset class="q-row"><legend>통과 기준</legend><div class="opts">
+          <label><input type="radio" name="pass" value="60" checked><span>쉬움 60%</span></label>
+          <label><input type="radio" name="pass" value="70"><span>보통 70%</span></label>
+          <label><input type="radio" name="pass" value="80"><span>어려움 80%</span></label>
+        </div></fieldset>
+        <fieldset class="q-row"><legend>틀 난이도</legend><div class="opts">
+          <label><input type="radio" name="diff" value="하" checked><span>하</span></label>
+          <label><input type="radio" name="diff" value="중"><span>중</span></label>
+          <label><input type="radio" name="diff" value="상"><span>상</span></label>
+          <label><input type="radio" name="diff" value="점점"><span>점점 어렵게</span></label>
+        </div></fieldset>
+      </div>
+      <div class="acts">
+        <button id="tvStart" class="sticker-btn" disabled>시작!</button>
+        <button id="tvSound" class="pencil">전체화면 · 소리 켬</button>
+        <button class="pencil" data-home>처음으로</button>
       </div>
     </div>
   </div>
 
-  <div id="tvGame" class="tv-game hidden">
-    <div class="tv-stage">
-      <div class="tv-top">
-        <span id="tvWallNo">벽 1 / 10</span>
-        <span id="tvTime">3:00</span>
+  <div id="tvGame" class="spread hidden">
+    <div class="page left game-left">
+      <div class="pg-top">
+        <h2 id="tvWallNo" class="pg-h">벽 1 / 10</h2>
+        <span id="tvTime" class="clock">3:00</span>
       </div>
-      <div class="tv-preview-wrap">
+      <div class="preview-wrap">
         <canvas id="tvPreview"></canvas>
-        <div id="tvCount" class="tv-count"></div>
+        <div class="write-cell tv-cell"><span id="tvCount"></span></div>
       </div>
-      <p id="tvHint" class="tv-hint">모둠원이 한 명씩 번갈아 태블릿 앞에 서요</p>
+      <p id="tvHint" class="hint">모둠원이 한 명씩 번갈아 태블릿 앞에 서요</p>
     </div>
-    <div class="tv-board">
-      <h2>실시간 순위 <small id="tvRoomSmall"></small></h2>
-      <ol id="tvRank" class="rank"></ol>
+    <div class="page right">
+      <div class="pg-top">
+        <h2 class="pg-h">채점표</h2>
+        <span id="tvRoomSmall" class="room-tag"></span>
+      </div>
+      <ol id="tvRank" class="score-sheet"></ol>
     </div>
   </div>
 
-  <div id="tvEnd" class="tv-end hidden">
-    <h2 class="end-title">최종 순위</h2>
-    <ol id="tvFinal" class="rank final"></ol>
-    <p class="end-note">깬 벽 수가 같으면 마지막 벽을 먼저 깬 모둠이 앞서요.</p>
-    <div class="tv-actions center">
-      <button id="tvAgain" class="btn big primary">한 판 더</button>
-      <button class="btn ghost" data-home>처음으로</button>
+  <div id="tvEnd" class="sheet-single hidden">
+    <div class="page solo">
+      <h2 class="pg-h center">최종 채점</h2>
+      <ol id="tvFinal" class="score-sheet final"></ol>
+      <p class="note">깬 벽 수가 같으면 마지막 벽을 먼저 깬 모둠이 앞서요.</p>
+      <div class="acts center">
+        <button id="tvAgain" class="sticker-btn">한 판 더</button>
+        <button class="pencil" data-home>처음으로</button>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- 모둠 태블릿 참가 -->
-<section id="join" class="screen">
-  <div class="card form-card">
-    <h2>모둠 태블릿</h2>
-    <label class="field">방 번호 (TV에 나온 4자리)
-      <input id="joinCode" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="1234">
-    </label>
-    <div class="field">모둠 번호
-      <div id="joinTeams" class="num-grid"></div>
+<!-- 모둠 태블릿 참가: 학습지 -->
+<section id="join" class="screen desk">
+  <form class="worksheet" id="joinForm" onsubmit="return false">
+    <h2 class="ws-h">모둠 태블릿</h2>
+    <div class="q">
+      <p class="q-t"><b>1.</b> 방 번호를 쓰세요. <small>TV에 나온 4자리</small></p>
+      <label class="code-write">
+        <input id="joinCode" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="방 번호 4자리">
+        <span class="cells mid" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </label>
     </div>
-    <label class="field">모둠 이름 (8자 이내)
-      <input id="joinName" maxlength="8" autocomplete="off" placeholder="예: 번개팀">
-    </label>
-    <p id="joinErr" class="err"></p>
-    <div class="row">
-      <button id="joinGo" class="btn big primary">들어가기 · 카메라 켜기</button>
-      <button class="btn ghost" data-home>처음으로</button>
+    <div class="q">
+      <p class="q-t"><b>2.</b> 우리 모둠 번호에 ○ 하세요.</p>
+      <div id="joinTeams" class="circle-pick" role="radiogroup" aria-label="모둠 번호"></div>
     </div>
-  </div>
+    <div class="q">
+      <p class="q-t"><b>3.</b> 모둠 이름을 쓰세요. <small>8자 이내</small></p>
+      <input id="joinName" class="line-in" maxlength="8" autocomplete="off" placeholder="예: 번개팀">
+    </div>
+    <p id="joinErr" class="err" role="alert"></p>
+    <div class="acts">
+      <button id="joinGo" class="sticker-btn" type="button">들어가기 · 카메라 켜기</button>
+      <button class="pencil" type="button" data-home>처음으로</button>
+    </div>
+  </form>
 </section>
 
-<!-- 연습 설정 -->
-<section id="practiceSetup" class="screen">
-  <div class="card form-card">
-    <h2>TV 없이 연습</h2>
-    <p class="muted">벽 15개에 도전해요. 처음에는 느림 · 쉬움 · 하로 해 보세요.</p>
-    <div class="settings one-col">
-      <label>벽 간격
-        <select id="prInterval">
-          <option value="8">빠름 8초</option>
-          <option value="12">보통 12초</option>
-          <option value="16" selected>느림 16초</option>
-        </select>
-      </label>
-      <label>통과 기준
-        <select id="prPass">
-          <option value="60" selected>쉬움 60%</option>
-          <option value="70">보통 70%</option>
-          <option value="80">어려움 80%</option>
-        </select>
-      </label>
-      <label>틀 난이도
-        <select id="prDiff">
-          <option value="하" selected>하 · 서서 팔 모양</option>
-          <option value="중">중 · 한 발, 낮은 자세</option>
-          <option value="상">상 · 점프, 균형</option>
-          <option value="점점">점점 어렵게</option>
-        </select>
-      </label>
+<!-- 연습 설정: 학습지 -->
+<section id="practiceSetup" class="screen desk">
+  <form class="worksheet" onsubmit="return false">
+    <h2 class="ws-h">TV 없이 연습</h2>
+    <p class="ws-lead">벽 15개에 도전해요. 처음에는 느림 · 쉬움 · 하로 해 보세요.</p>
+    <div class="quiz">
+      <fieldset class="q-row"><legend>벽 간격</legend><div class="opts">
+        <label><input type="radio" name="prGap" value="8"><span>빠름 8초</span></label>
+        <label><input type="radio" name="prGap" value="12"><span>보통 12초</span></label>
+        <label><input type="radio" name="prGap" value="16" checked><span>느림 16초</span></label>
+      </div></fieldset>
+      <fieldset class="q-row"><legend>통과 기준</legend><div class="opts">
+        <label><input type="radio" name="prPass" value="60" checked><span>쉬움 60%</span></label>
+        <label><input type="radio" name="prPass" value="70"><span>보통 70%</span></label>
+        <label><input type="radio" name="prPass" value="80"><span>어려움 80%</span></label>
+      </div></fieldset>
+      <fieldset class="q-row"><legend>틀 난이도</legend><div class="opts">
+        <label><input type="radio" name="prDiff" value="하" checked><span>하 · 팔 모양</span></label>
+        <label><input type="radio" name="prDiff" value="중"><span>중 · 한 발, 낮은 자세</span></label>
+        <label><input type="radio" name="prDiff" value="상"><span>상 · 점프, 균형</span></label>
+        <label><input type="radio" name="prDiff" value="점점"><span>점점 어렵게</span></label>
+      </div></fieldset>
     </div>
-    <p id="prErr" class="err"></p>
-    <div class="row">
-      <button id="prGo" class="btn big primary">카메라 켜고 시작</button>
-      <button class="btn ghost" data-home>처음으로</button>
+    <p id="prErr" class="err" role="alert"></p>
+    <div class="acts">
+      <button id="prGo" class="sticker-btn" type="button">카메라 켜고 시작</button>
+      <button class="pencil" type="button" data-home>처음으로</button>
     </div>
-  </div>
+  </form>
 </section>
 
 <!-- 게임(태블릿) -->
@@ -189,32 +236,34 @@
   <video id="cam" playsinline muted></video>
   <canvas id="stage"></canvas>
   <div class="hud">
-    <div class="hud-left">
-      <span id="hudTeam" class="chip"></span>
-      <span class="chip">깬 벽 <b id="hudPassed">0</b></span>
+    <div class="hud-side">
+      <span id="hudTeam" class="tape-label"></span>
+      <span class="tape-label">깬 벽 <b id="hudPassed" class="red-num">0</b></span>
     </div>
     <div class="hud-mid">
-      <div class="meter">
-        <div id="hudFill" class="meter-fill"></div>
-        <div id="hudGoal" class="meter-goal"></div>
-      </div>
+      <div id="hudMeter" class="meter" aria-hidden="true"></div>
       <span class="meter-txt"><b id="hudPct">0%</b> 채움 · 목표 <b id="hudGoalTxt">60%</b></span>
     </div>
-    <div class="hud-right">
-      <span id="hudWall" class="chip">벽 -</span>
-      <span id="hudTime" class="chip">3:00</span>
+    <div class="hud-side right">
+      <span id="hudWall" class="tape-label">벽 -</span>
+      <span id="hudTime" class="tape-label">-:--</span>
     </div>
   </div>
-  <div id="bigMsg" class="big-msg"></div>
-  <div id="countdown" class="countdown"></div>
-  <div id="panel" class="panel">
-    <p id="panelTitle" class="panel-title"></p>
-    <p id="panelText" class="panel-text"></p>
-    <div id="panelBtns" class="row center"></div>
+  <div id="judge" class="judge" aria-live="assertive">
+    <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><path d="M104 20c46 2 80 36 78 80-2 46-40 80-84 78-44-2-78-38-76-82 2-40 34-72 76-76 8 0 18 2 24 6"/></svg>
+    <span class="slip"><span class="tape tl"></span><span class="stamp">참 잘했어요</span></span>
+    <span id="bigMsg" class="big-msg"></span>
+  </div>
+  <div id="countdown" class="write-cell play-cell"><span></span></div>
+  <div id="panel" class="note-card">
+    <span class="tape tl"></span><span class="tape tr"></span>
+    <p id="panelTitle" class="nc-h"></p>
+    <p id="panelText" class="nc-t"></p>
+    <div id="panelBtns" class="acts center"></div>
   </div>
   <div class="play-tools">
-    <button id="recalib" class="btn small">틀 다시 맞추기</button>
-    <button id="leavePlay" class="btn small ghost">나가기</button>
+    <button id="recalib" class="tape-btn">틀 다시 맞추기</button>
+    <button id="leavePlay" class="tape-btn">나가기</button>
   </div>
 </section>
 
