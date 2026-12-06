@@ -891,7 +891,7 @@ const Play = {
         ctx.fillStyle = MINT; ctx.fill();
         ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();
       } else {
-        // 아직 안 맞은 관절: 빨간 ✕(검정 테두리)
+        // 아직 안 맞은 관절: 검정 ✕(흰 테두리)
         const r = 10;
         ctx.beginPath();
         ctx.moveTo(p.x - r, p.y - r); ctx.lineTo(p.x + r, p.y + r);

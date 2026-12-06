@@ -67,7 +67,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-weight: 800; font-size: 1.15rem; box-shadow: 3px 3px 0 var(--ink); transition: transform .12s var(--ease), box-shadow .12s var(--ease);
 }
 .seg input:checked + span { background: var(--ink); color: var(--mint); transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
-.seg input:focus-visible + span { outline: 4px solid var(--red); outline-offset: 3px; }
+.seg input:focus-visible + span { outline: 4px solid var(--ink); outline-offset: 3px; }
 @media (hover: hover) { .seg label:hover input:not(:checked) + span { background: var(--mint); } }
 
 /* ---------- 첫 화면 ---------- */
