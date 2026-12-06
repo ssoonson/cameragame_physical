@@ -1,0 +1,34 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$code": {
+        ".read": "auth != null",
+        ".write": "auth != null && $code.matches(/^[0-9]{4}$/) && (!data.exists() || data.child('host/uid').val() === auth.uid || data.child('host/createdAt').val() < now - 43200000)",
+        "teams": {
+          "$t": {
+            ".write": "auth != null && (!data.exists() || data.child('uid').val() === auth.uid)",
+            ".validate": "$t.matches(/^[1-8]$/) && newData.hasChildren(['uid', 'name']) && newData.child('name').isString() && newData.child('name').val().length >= 1 && newData.child('name').val().length <= 8"
+          }
+        },
+        "results": {
+          "$round": {
+            "$t": {
+              ".write": "auth != null && root.child('rooms/' + $code + '/teams/' + $t + '/uid').val() === auth.uid",
+              "$w": {
+                ".validate": "newData.hasChildren(['pass', 'pct']) && newData.child('pass').isBoolean() && newData.child('pct').isNumber() && newData.child('pct').val() >= 0 && newData.child('pct').val() <= 100"
+              }
+            }
+          }
+        },
+        "live": {
+          "$t": {
+            ".write": "auth != null && root.child('rooms/' + $code + '/teams/' + $t + '/uid').val() === auth.uid",
+            ".validate": "newData.hasChildren(['round', 'passed']) && newData.child('passed').isNumber()"
+          }
+        }
+      }
+    }
+  }
+}

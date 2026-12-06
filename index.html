@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#1f2a5a">
+<title>추울발 드림팀!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode.js"></script>
+</head>
+<body>
+
+<!-- 첫 화면 -->
+<section id="home" class="screen active">
+  <div class="home-wrap">
+    <div class="logo">
+      <span class="logo-wall" aria-hidden="true"></span>
+      <h1>추울발 드림팀!</h1>
+    </div>
+    <p class="lead">사람 모양 구멍이 뚫린 벽이 다가와요. 모둠원이 번갈아 같은 자세를 만들어 벽을 통과해요!</p>
+    <div class="mode-grid">
+      <button class="mode tv" data-go="tv">
+        <span class="mode-ico">📺</span>
+        <b>교실 TV</b>
+        <small>선생님 노트북에서 방 번호와 순위판을 띄워요</small>
+      </button>
+      <button class="mode team" data-go="join">
+        <span class="mode-ico">🧍</span>
+        <b>모둠 태블릿</b>
+        <small>TV에 나온 방 번호를 넣고 모둠 번호를 골라요</small>
+      </button>
+      <button class="mode practice" data-go="practiceSetup">
+        <span class="mode-ico">🎯</span>
+        <b>TV 없이 연습</b>
+        <small>태블릿 한 대로 벽 15개에 도전해요</small>
+      </button>
+    </div>
+    <p class="foot">
+      <a href="guide.html">선생님용 진행 설명서 →</a><br>
+      카메라 화면은 각 태블릿 안에서만 처리되고 밖으로 나가지 않아요. TV에는 모둠 번호·이름, 깬 벽 수, 맞춘 %만 전해져요.
+    </p>
+  </div>
+</section>
+
+<!-- 교실 TV -->
+<section id="tv" class="screen">
+  <div id="tvLobby" class="tv-lobby">
+    <div class="tv-left">
+      <p class="tv-label">방 번호</p>
+      <div id="tvCode" class="tv-code">----</div>
+      <div id="tvQr" class="tv-qr"></div>
+      <p id="tvUrl" class="tv-url"></p>
+      <p id="tvConn" class="tv-conn">연결 서버 접속 중…</p>
+    </div>
+    <div class="tv-right">
+      <h2>참가한 모둠</h2>
+      <div id="tvTeams" class="team-grid"></div>
+      <div class="settings">
+        <label>게임 시간
+          <select id="setDuration">
+            <option value="120">2분</option>
+            <option value="180" selected>3분</option>
+            <option value="300">5분</option>
+          </select>
+        </label>
+        <label>벽 간격
+          <select id="setInterval">
+            <option value="8">빠름 8초</option>
+            <option value="12">보통 12초</option>
+            <option value="16" selected>느림 16초</option>
+          </select>
+        </label>
+        <label>통과 기준
+          <select id="setPass">
+            <option value="60" selected>쉬움 60%</option>
+            <option value="70">보통 70%</option>
+            <option value="80">어려움 80%</option>
+          </select>
+        </label>
+        <label>틀 난이도
+          <select id="setDiff">
+            <option value="하" selected>하 · 서서 팔 모양</option>
+            <option value="중">중 · 한 발, 낮은 자세</option>
+            <option value="상">상 · 점프, 균형</option>
+            <option value="점점">점점 어렵게</option>
+          </select>
+        </label>
+      </div>
+      <div class="tv-actions">
+        <button id="tvStart" class="btn big primary" disabled>시작!</button>
+        <button id="tvSound" class="btn">전체화면 · 소리 켬</button>
+        <button class="btn ghost" data-home>처음으로</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tvGame" class="tv-game hidden">
+    <div class="tv-stage">
+      <div class="tv-top">
+        <span id="tvWallNo">벽 1 / 10</span>
+        <span id="tvTime">3:00</span>
+      </div>
+      <div class="tv-preview-wrap">
+        <canvas id="tvPreview"></canvas>
+        <div id="tvCount" class="tv-count"></div>
+      </div>
+      <p id="tvHint" class="tv-hint">모둠원이 한 명씩 번갈아 태블릿 앞에 서요</p>
+    </div>
+    <div class="tv-board">
+      <h2>실시간 순위 <small id="tvRoomSmall"></small></h2>
+      <ol id="tvRank" class="rank"></ol>
+    </div>
+  </div>
+
+  <div id="tvEnd" class="tv-end hidden">
+    <h2 class="end-title">최종 순위</h2>
+    <ol id="tvFinal" class="rank final"></ol>
+    <p class="end-note">깬 벽 수가 같으면 마지막 벽을 먼저 깬 모둠이 앞서요.</p>
+    <div class="tv-actions center">
+      <button id="tvAgain" class="btn big primary">한 판 더</button>
+      <button class="btn ghost" data-home>처음으로</button>
+    </div>
+  </div>
+</section>
+
+<!-- 모둠 태블릿 참가 -->
+<section id="join" class="screen">
+  <div class="card form-card">
+    <h2>모둠 태블릿</h2>
+    <label class="field">방 번호 (TV에 나온 4자리)
+      <input id="joinCode" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="1234">
+    </label>
+    <div class="field">모둠 번호
+      <div id="joinTeams" class="num-grid"></div>
+    </div>
+    <label class="field">모둠 이름 (8자 이내)
+      <input id="joinName" maxlength="8" autocomplete="off" placeholder="예: 번개팀">
+    </label>
+    <p id="joinErr" class="err"></p>
+    <div class="row">
+      <button id="joinGo" class="btn big primary">들어가기 · 카메라 켜기</button>
+      <button class="btn ghost" data-home>처음으로</button>
+    </div>
+  </div>
+</section>
+
+<!-- 연습 설정 -->
+<section id="practiceSetup" class="screen">
+  <div class="card form-card">
+    <h2>TV 없이 연습</h2>
+    <p class="muted">벽 15개에 도전해요. 처음에는 느림 · 쉬움 · 하로 해 보세요.</p>
+    <div class="settings one-col">
+      <label>벽 간격
+        <select id="prInterval">
+          <option value="8">빠름 8초</option>
+          <option value="12">보통 12초</option>
+          <option value="16" selected>느림 16초</option>
+        </select>
+      </label>
+      <label>통과 기준
+        <select id="prPass">
+          <option value="60" selected>쉬움 60%</option>
+          <option value="70">보통 70%</option>
+          <option value="80">어려움 80%</option>
+        </select>
+      </label>
+      <label>틀 난이도
+        <select id="prDiff">
+          <option value="하" selected>하 · 서서 팔 모양</option>
+          <option value="중">중 · 한 발, 낮은 자세</option>
+          <option value="상">상 · 점프, 균형</option>
+          <option value="점점">점점 어렵게</option>
+        </select>
+      </label>
+    </div>
+    <p id="prErr" class="err"></p>
+    <div class="row">
+      <button id="prGo" class="btn big primary">카메라 켜고 시작</button>
+      <button class="btn ghost" data-home>처음으로</button>
+    </div>
+  </div>
+</section>
+
+<!-- 게임(태블릿) -->
+<section id="play" class="screen play">
+  <video id="cam" playsinline muted></video>
+  <canvas id="stage"></canvas>
+  <div class="hud">
+    <div class="hud-left">
+      <span id="hudTeam" class="chip"></span>
+      <span class="chip">깬 벽 <b id="hudPassed">0</b></span>
+    </div>
+    <div class="hud-mid">
+      <div class="meter">
+        <div id="hudFill" class="meter-fill"></div>
+        <div id="hudGoal" class="meter-goal"></div>
+      </div>
+      <span class="meter-txt"><b id="hudPct">0%</b> 채움 · 목표 <b id="hudGoalTxt">60%</b></span>
+    </div>
+    <div class="hud-right">
+      <span id="hudWall" class="chip">벽 -</span>
+      <span id="hudTime" class="chip">3:00</span>
+    </div>
+  </div>
+  <div id="bigMsg" class="big-msg"></div>
+  <div id="countdown" class="countdown"></div>
+  <div id="panel" class="panel">
+    <p id="panelTitle" class="panel-title"></p>
+    <p id="panelText" class="panel-text"></p>
+    <div id="panelBtns" class="row center"></div>
+  </div>
+  <div class="play-tools">
+    <button id="recalib" class="btn small">틀 다시 맞추기</button>
+    <button id="leavePlay" class="btn small ghost">나가기</button>
+  </div>
+</section>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
