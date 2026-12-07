@@ -9,12 +9,15 @@ import * as Net from './net-firebase.js';
 // Firebase 콘솔 → 프로젝트 설정 → 내 앱(웹) → "SDK 설정 및 구성"의 값을 그대로 붙여 넣어요.
 // 이 값은 공개되어도 괜찮아요. 데이터는 database.rules.json의 보안 규칙이 지켜요.
 // ================================================================
-const FIREBASE_CONFIG = {
-  apiKey: '',
-  authDomain: '',
-  databaseURL: '',
-  projectId: '',
-  appId: '',
+const firebaseConfig = {
+  apiKey: "AIzaSyBNiLNE4KyL5KzDqn-f0ClO3zOJh1nv_co",
+  authDomain: "cameragame-fa546.firebaseapp.com",
+  databaseURL: "https://cameragame-fa546-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "cameragame-fa546",
+  storageBucket: "cameragame-fa546.firebasestorage.app",
+  messagingSenderId: "1028179357444",
+  appId: "1:1028179357444:web:af83646e9a48aa61292a51",
+  measurementId: "G-BCHLTZFY4J"
 };
 
 const PRACTICE_WALLS = 15;
