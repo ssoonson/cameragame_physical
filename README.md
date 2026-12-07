@@ -19,7 +19,7 @@
 
 ### 2. 설정값 넣기
 
-`app.js` 맨 위의 `FIREBASE_CONFIG`에 5번에서 나온 값을 붙여 넣습니다.
+`app.js` 맨 위의 `FIREBASE_CONFIG`에 5번에서 나온 값을 붙여 넣습니다. 콘솔 코드를 통째로 붙이면 변수 이름이 `firebaseConfig`로 바뀌는데, 이름은 `FIREBASE_CONFIG` 그대로 두어야 합니다.
 
 ```js
 const FIREBASE_CONFIG = {
@@ -33,13 +33,13 @@ const FIREBASE_CONFIG = {
 
 이 값은 공개되어도 괜찮습니다. 데이터는 `database.rules.json`의 보안 규칙이 지킵니다. 설정 파일(config.js)을 따로 두지 않고 `app.js` 안에 넣었습니다.
 
-### 3. 배포하기 (Cloudflare Pages)
+### 3. 배포하기 (Cloudflare)
 
-1. Cloudflare 대시보드 → **Workers & Pages → 만들기 → Pages → Git에 연결**에서 이 저장소를 고릅니다.
-2. 프레임워크 사전 설정은 **없음**, 빌드 명령은 비워 두고, 빌드 출력 디렉터리는 `/`로 둡니다.
-3. 배포가 끝나면 나오는 `*.pages.dev` 주소를 노트북과 태블릿에서 엽니다.
+1. Cloudflare 대시보드 → **Compute → Workers & Pages → 만들기 → Git에 연결**에서 이 저장소를 고릅니다. 빌드 명령은 비워 둡니다.
+2. 배포가 끝나면 **Domains** 탭 → Worker URL의 **Production** 스위치를 켭니다.
+3. 1~2분 뒤 `https://프로젝트이름.계정이름.workers.dev` 주소를 노트북과 태블릿에서 엽니다. 그 뒤로는 push할 때마다 자동으로 다시 배포됩니다.
 
-GitHub Pages로 올려도 그대로 동작합니다(저장소 Settings → Pages → main 브랜치 / root).
+GitHub Pages(저장소 Settings → Pages → main / root)나 Vercel(Framework Preset "Other", 빌드 명령 비움)로 올려도 그대로 동작합니다.
 
 ## 수업에서 쓰기
 
