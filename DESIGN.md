@@ -1,5 +1,5 @@
 ---
-name: 추울발 드림팀!
+name: 뼈대 맞추기 대작전
 description: 검정 테두리와 딱딱한 그림자 위에서 빨간 벽이 다가오고 민트가 통과를 알리는 교실 몸놀이 게임
 colors:
   pass-mint: "#4dffbc"
@@ -176,7 +176,7 @@ components:
     padding: "8px 12px"
 ---
 
-# Design System: 추울발 드림팀!
+# Design System: 뼈대 맞추기 대작전
 
 ## Overview
 
@@ -228,7 +228,7 @@ components:
 **Character:** Do Hyeon은 도로 표지판처럼 굵고 각진 한 가지 굵기의 목소리다. 제목, 숫자, 판정, 버튼 이름은 모두 이 글꼴이 맡고, 문장으로 된 설명만 시스템 고딕이 600~800 굵기로 받친다.
 
 ### Hierarchy
-- **Display** (400, clamp(4.2rem, 10vw, 8.6rem), 0.92): 첫 화면의 '추울발 / 드림팀!' 제목에만 쓴다.
+- **Display** (400, clamp(4.2rem, 10vw, 8.6rem), 0.92): 첫 화면의 '뼈대 맞추기 / 대작전' 제목에만 쓴다.
 - **Headline** (400, clamp(4rem, 15vh, 8.2rem), 1): '통과!' / '쾅!' 판정 도장. 일반 안내 도장('다음 사람!', '틀 맞춤 완료!')은 clamp(3rem, 10vh, 5.6rem).
 - **Numeral** (400, 7rem, 1): 방 번호 타일과 카운트다운 숫자. 카운트다운 타일은 TV에서 9rem, 태블릿에서 7.8rem.
 - **Title** (400, 2.2rem, 1.1): 상자 제목('방 번호', '참가한 모둠', '실시간 순위'). 막대 버튼 이름 2.3rem, 폼 제목 2.6rem, 주 버튼 1.9rem도 이 층위다.

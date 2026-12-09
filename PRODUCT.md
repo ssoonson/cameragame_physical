@@ -34,7 +34,7 @@ web
 
 ## Brand Commitments
 
-- 이름: 추울발 드림팀!
+- 이름: 뼈대 맞추기 대작전 (처음 이름: 추울발 드림팀!)
 - 참고: https://chuulbal-dreamteam.pages.dev/ 원본은 완성도 기준으로만 참고하고, 시각 세계는 새로 정한다(사용자 결정).
 
 ## Evidence on Hand
