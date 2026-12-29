@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#d9d9d9">
 <title>뼈대 맞추기 대작전</title>
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -62,6 +62,12 @@
         <svg class="arr"><use href="#i-arrow"/></svg>
       </button>
       <p class="home-foot">
+        <button type="button" id="cameraReady" style="font:inherit;text-decoration:underline;cursor:pointer">시작 전 점검</button>
+        <dialog id="safety" style="max-width:min(90vw,420px);padding:22px;border-radius:18px;margin:auto;line-height:1.65;color:#19392c;background:white">
+        <h2>모둠 준비 확인</h2><p>책상과 가방을 치우고 양팔을 벌려도 친구와 닿지 않게 서세요. 태블릿은 넘어지지 않게 고정하세요.</p>
+        <p>TV 없이 연습을 먼저 열고 카메라를 허용하세요. 머리부터 발끝까지 보이면 차례대로 한 명씩 움직이세요.</p>
+        <p id="cameraSupport"></p><form method="dialog"><button style="background:#173b34;color:white;padding:10px 18px">확인</button></form></dialog>
+        <script>document.getElementById('cameraReady').onclick=()=>{document.getElementById('cameraSupport').textContent=navigator.mediaDevices?.getUserMedia?'이 브라우저는 카메라 기능을 지원해요. 실제 인식은 연습에서 확인하세요.':'카메라를 지원하는 브라우저에서 다시 열어 주세요.';document.getElementById('safety').showModal()}</script>
         <a href="guide.html">선생님용 진행 설명서</a>
         <span>카메라 화면은 각 태블릿 안에서만 처리되고 밖으로 나가지 않아요. TV에는 모둠 번호·이름, 깬 벽 수, 맞춘 %만 전해져요.</span>
       </p>
